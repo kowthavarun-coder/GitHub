@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Engineering-grade Spotify Clone built with Semantic HTML, Modern CSS, and Vanilla JS." />
+  <title>Spotify Clone — Web Player</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Navigation & Library Sidebar (Module 1: Semantic <aside> & <nav>) -->
+    <aside class="sidebar" aria-label="Primary Navigation and Library">
+      <nav class="nav-card" aria-label="Main Menu">
+        <ul class="nav-list">
+          <li>
+            <button class="nav-btn active" data-view="home" aria-current="page">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 3.247a1 1 0 0 0-1 0L4 7.577V20h4.5v-6a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v6H20V7.577l-7.5-4.33zm-2-1.732a3 3 0 0 1 3 0l7.5 4.33a2 2 0 0 1 1 1.732V21a1 1 0 0 1-1 1h-6.5a1 1 0 0 1-1-1v-6h-3v6a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7.577a2 2 0 0 1 1-1.732l7.5-4.33z"/></svg>
+              <span>Home</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-btn" data-view="search">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.533 1.279c-5.18 0-9.407 4.14-9.407 9.279s4.226 9.279 9.407 9.279c2.234 0 4.29-.77 5.907-2.058l4.353 4.353a1 1 0 1 0 1.414-1.414l-4.344-4.344a9.157 9.157 0 0 0 2.077-5.816c0-5.14-4.226-9.28-9.407-9.28zm-7.407 9.279c0-4.006 3.302-7.28 7.407-7.28s7.407 3.274 7.407 7.28-3.302 7.279-7.407 7.279-7.407-3.273-7.407-7.28z"/></svg>
+              <span>Search</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <section class="library-card" aria-label="Your Library">
+        <header class="library-header">
+          <div class="library-title">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 22a1 1 0 0 1-1-1V3a1 1 0 0 1 2 0v18a1 1 0 0 1-1 1zM15.5 2.134A1 1 0 0 0 14 3v18a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V6.464a1 1 0 0 0-.5-.866l-6-3.464zM9 2a1 1 0 0 0-1 1v18a1 1 0 1 0 2 0V3a1 1 0 0 0-1-1z"/></svg>
+            <h2>Your Library</h2>
+          </div>
+          <button id="liked-filter-btn" class="pill-btn" aria-pressed="false">Liked Songs</button>
+        </header>
+
+        <ul id="playlist-sidebar-list" class="playlist-list" role="list">
+          <!-- Dynamically populated via JS -->
+        </ul>
+      </section>
+    </aside>
+
+    <!-- Main Content Viewport (Module 1: <main> & <header>) -->
+    <main class="main-view" id="main-view">
+      <header class="topbar">
+        <div class="search-container" id="search-box-wrapper">
+          <label for="search-input" class="sr-only">Search tracks, artists, or genres</label>
+          <input 
+            type="search" 
+            id="search-input" 
+            placeholder="What do you want to play?" 
+            autocomplete="off"
+          />
+        </div>
+        <div class="user-badge" title="Student Engineer Profile">
+          <span class="avatar" aria-hidden="true">FE</span>
+          <span class="username">Full-Stack Dev</span>
+        </div>
+      </header>
+
+      <div class="content-scroll">
+        <!-- Hero Banner -->
+        <section class="hero-section" aria-labelledby="greeting-heading">
+          <h1 id="greeting-heading">Good afternoon</h1>
+          <div id="quick-picks-grid" class="quick-picks-grid">
+            <!-- Dynamically populated via JS -->
+          </div>
+        </section>
+
+        <!-- Tracklist Section -->
+        <section class="tracks-section" aria-labelledby="section-title">
+          <div class="section-header">
+            <h2 id="section-title">Trending Engineering Beats</h2>
+            <span id="track-count" class="muted-text" aria-live="polite"></span>
+          </div>
+
+          <div class="track-table-header" aria-hidden="true">
+            <span>#</span>
+            <span>Title</span>
+            <span class="hide-mobile">Album</span>
+            <span class="align-right">Duration</span>
+          </div>
+
+          <ul id="track-list" class="track-list" role="list">
+            <!-- Dynamically populated via JS -->
+          </ul>
+        </section>
+      </div>
+    </main>
+
+    <!-- Bottom Now-Playing Bar (Module 1: <footer> & Accessible Controls) -->
+    <footer class="player-bar" aria-label="Audio Player Controls">
+      <!-- Track Metadata -->
+      <div class="now-playing">
+        <div id="player-cover" class="cover-art" aria-hidden="true"></div>
+        <div class="track-meta">
+          <div id="player-title" class="track-title">Select a track</div>
+          <div id="player-artist" class="track-artist">Ready to play</div>
+        </div>
+        <button id="like-current
